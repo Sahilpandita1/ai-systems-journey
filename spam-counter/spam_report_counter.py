@@ -18,7 +18,12 @@ def collect_reports():
 
 def find_spam(counts, threshold=3):
     """Return a list of numbers reported at least `threshold` times."""
-    ...
+    spam_counts = []
+    for key,value in counts.items():
+        if value >=threshold:
+            spam_counts.append(key)
+    return spam_counts
+
 
 def print_report(counts, spam):
     """Print every number with its count, highest first, then the spam list."""
@@ -35,6 +40,6 @@ if __name__ == "__main__":
     # quick tests: these should print nothing if everything is correct
     assert is_valid("9876543210")
     assert not is_valid("98765")
-   # assert find_spam({"9876543210": 3, "9123456780": 1}) == ["9876543210"]
+    assert find_spam({"9876543210": 3, "9123456780": 1}) == ["9876543210"]
 
     print(collect_reports())
